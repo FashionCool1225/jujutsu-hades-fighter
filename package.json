@@ -1,0 +1,8 @@
+{
+  "name": "jujutsu-hades-fighter",
+  "version": "1.0.0",
+  "description": "咒术回战 × 黑帝斯画风 2D 横板格斗二创游戏 (Jujutsu Kaisen x Hades Style 2D Fighting Game)",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

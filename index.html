@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>咒术冥界 · JUJUTSU HADES — 咒术回战×黑帝斯画风横板格斗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Global Audio & Help Quick Bar -->
+    <div id="top-utility-bar">
+      <button id="btn-bgm" class="util-btn" title="开关背景音乐">♪ BGM: 开</button>
+      <button id="btn-mute" class="util-btn" title="静音">🔊 音效: 开</button>
+      <button id="btn-pause" class="util-btn hidden" title="暂停 / 按键指南">⏸ 暂停</button>
+    </div>
+
+    <!-- ==================== 1. TITLE SCREEN ==================== -->
+    <section id="screen-title" class="screen active">
+      <div class="title-backdrop">
+        <img src="assets/arena_shibuya.png" alt="涉谷血月神社" class="title-stage-bg" />
+        <img src="assets/portraits/gojo.png" alt="五条悟" class="title-hero-art left-art" />
+        <img src="assets/portraits/sukuna.png" alt="两面宿傩" class="title-hero-art right-art" />
+        <div class="title-vignette"></div>
+      </div>
+
+      <div class="title-content">
+        <div class="hades-badge">JUJUTSU KAISEN × HADES ART STYLE FAN GAME</div>
+        <h1 class="game-logo">
+          <span class="logo-cn">咒 术 冥 界</span>
+          <span class="logo-en">JUJUTSU HADES</span>
+        </h1>
+        <p class="game-tagline">正派 咒术高专 VS 反派 诅咒之王 · 黑帝斯手绘墨影横板格斗</p>
+
+        <div class="title-menu">
+          <button class="hades-btn primary" data-action="mode-1p">
+            <span class="btn-diamond">◆</span> 正邪单挑 · 1P VS AI
+          </button>
+          <button class="hades-btn" data-action="mode-arcade">
+            <span class="btn-diamond">◆</span> 涉谷连战 · 街机模式
+          </button>
+          <button class="hades-btn" data-action="mode-2p">
+            <span class="btn-diamond">◆</span> 本地双人 · 2P 同屏对战
+          </button>
+          <button class="hades-btn subtle" data-action="open-controls">
+            <span class="btn-diamond">◇</span> 操作指南与术式表
+          </button>
+        </div>
+
+        <div class="title-footer-hint">
+          P1: WASD 移动/防御 · J 轻击连段 · K 重击 · L 瞬步 · U/I 术式 · O/空格 领域展开
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. CHARACTER SELECT ==================== -->
+    <section id="screen-select" class="screen">
+      <div class="select-header">
+        <button id="btn-back-title" class="hades-btn small subtle">← 返回主界面</button>
+        <div class="select-title-wrap">
+          <h2 id="select-mode-title">选择你的术师与宿敌</h2>
+          <span id="select-mode-sub">正派 咒术高专 VS 反派 咒灵阵营</span>
+        </div>
+        <div id="difficulty-wrap" class="difficulty-selector">
+          <span class="diff-label">AI 等级:</span>
+          <button class="diff-btn" data-diff="semi1">准一级</button>
+          <button class="diff-btn active" data-diff="grade1">一级</button>
+          <button class="diff-btn" data-diff="special">特级</button>
+        </div>
+      </div>
+
+      <div class="select-body">
+        <!-- P1 Preview Panel -->
+        <div class="fighter-preview-card p1-card">
+          <div class="preview-slot-tag">PLAYER 1 · 先锋</div>
+          <div class="preview-portrait-frame" id="p1-portrait-frame">
+            <img id="p1-preview-img" src="assets/portraits/gojo.png" alt="P1" />
+          </div>
+          <div class="preview-info">
+            <div class="preview-faction" id="p1-faction">正派 · 咒术高专</div>
+            <h3 id="p1-name">五条 悟</h3>
+            <p class="preview-title" id="p1-title"></p>
+            <div class="preview-skills" id="p1-skills"></div>
+          </div>
+        </div>
+
+        <!-- Center Roster Grid (Heroes vs Villains) -->
+        <div class="roster-center">
+          <div class="faction-group hero-group">
+            <div class="faction-banner hero">✦ 正派 · 咒术高专 ✦</div>
+            <div class="roster-row" id="roster-heroes"></div>
+          </div>
+
+          <div class="vs-emblem">VS</div>
+
+          <div class="faction-group villain-group">
+            <div class="faction-banner villain">✦ 反派 · 咒灵阵营 ✦</div>
+            <div class="roster-row" id="roster-villains"></div>
+          </div>
+
+          <div class="select-actions">
+            <div id="select-turn-hint" class="turn-hint">点击左侧阵营选择 P1，或点击右侧选择对手</div>
+            <button id="btn-start-fight" class="hades-btn primary large">
+              ◆ 展开结界 · 开始对决 ◆
+            </button>
+          </div>
+        </div>
+
+        <!-- P2 Preview Panel -->
+        <div class="fighter-preview-card p2-card">
+          <div class="preview-slot-tag" id="p2-slot-tag">OPPONENT · AI 宿敌</div>
+          <div class="preview-portrait-frame" id="p2-portrait-frame">
+            <img id="p2-preview-img" src="assets/portraits/sukuna.png" alt="P2" />
+          </div>
+          <div class="preview-info">
+            <div class="preview-faction" id="p2-faction">反派 · 诅咒之王</div>
+            <h3 id="p2-name">两面 宿傩</h3>
+            <p class="preview-title" id="p2-title"></p>
+            <div class="preview-skills" id="p2-skills"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. BATTLE ARENA ==================== -->
+    <section id="screen-battle" class="screen">
+      <canvas id="battle-canvas"></canvas>
+
+      <!-- Hades-Style Battle HUD -->
+      <div id="battle-hud">
+        <!-- P1 Side -->
+        <div class="hud-fighter p1">
+          <div class="hud-portrait-hex">
+            <img id="hud-p1-img" src="assets/portraits/gojo.png" alt="P1" />
+          </div>
+          <div class="hud-bars">
+            <div class="hud-name-row">
+              <span class="hud-name" id="hud-p1-name">五条 悟</span>
+              <div class="round-gems" id="hud-p1-wins">
+                <span class="gem"></span><span class="gem"></span>
+              </div>
+            </div>
+            <div class="hp-bar-outer">
+              <div class="hp-bar-trail" id="hud-p1-hp-trail"></div>
+              <div class="hp-bar-fill" id="hud-p1-hp"></div>
+            </div>
+            <div class="energy-bar-outer">
+              <div class="energy-bar-fill" id="hud-p1-energy"></div>
+              <span class="energy-label" id="hud-p1-energy-text">咒力 30%</span>
+            </div>
+            <div class="skill-pills" id="hud-p1-skills"></div>
+          </div>
+          <div class="combo-badge hidden" id="hud-p1-combo">0 HITS</div>
+        </div>
+
+        <!-- Center Round Timer -->
+        <div class="hud-center">
+          <div class="round-label" id="hud-round">第 1 回合</div>
+          <div class="timer-hex">
+            <span id="hud-timer">99</span>
+          </div>
+          <div class="arcade-stage-label hidden" id="hud-arcade-stage">涉谷连战 1/2</div>
+        </div>
+
+        <!-- P2 Side -->
+        <div class="hud-fighter p2">
+          <div class="hud-portrait-hex">
+            <img id="hud-p2-img" src="assets/portraits/sukuna.png" alt="P2" />
+          </div>
+          <div class="hud-bars">
+            <div class="hud-name-row">
+              <div class="round-gems" id="hud-p2-wins">
+                <span class="gem"></span><span class="gem"></span>
+              </div>
+              <span class="hud-name" id="hud-p2-name">两面 宿傩</span>
+            </div>
+            <div class="hp-bar-outer">
+              <div class="hp-bar-trail" id="hud-p2-hp-trail"></div>
+              <div class="hp-bar-fill" id="hud-p2-hp"></div>
+            </div>
+            <div class="energy-bar-outer">
+              <div class="energy-bar-fill" id="hud-p2-energy"></div>
+              <span class="energy-label" id="hud-p2-energy-text">咒力 30%</span>
+            </div>
+            <div class="skill-pills" id="hud-p2-skills"></div>
+          </div>
+          <div class="combo-badge hidden" id="hud-p2-combo">0 HITS</div>
+        </div>
+      </div>
+
+      <!-- Center Round / KO Banner -->
+      <div id="round-banner" class="hidden">
+        <div class="banner-title" id="banner-title">第 1 回合</div>
+        <div class="banner-sub" id="banner-sub">咒力激荡 · 准备迎战</div>
+      </div>
+
+      <!-- Hades-Style Domain Expansion Cut-In -->
+      <div id="domain-cutin" class="hidden">
+        <div class="cutin-stripe">
+          <img id="cutin-img" src="assets/portraits/gojo.png" alt="Domain" />
+          <div class="cutin-text-wrap">
+            <div class="cutin-tag">DOMAIN EXPANSION · 极之番</div>
+            <div class="cutin-quote" id="cutin-quote">「领域展开 —— 无量空处！」</div>
+            <div class="cutin-name" id="cutin-name">五条 悟</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hades-Style Pre-Fight Dialogue Overlay -->
+      <div id="dialogue-overlay" class="hidden">
+        <div class="dialogue-portraits">
+          <img id="dlg-left-img" class="dlg-portrait left" src="assets/portraits/gojo.png" alt="Left" />
+          <img id="dlg-right-img" class="dlg-portrait right" src="assets/portraits/sukuna.png" alt="Right" />
+        </div>
+        <div class="dialogue-box">
+          <div class="dlg-header">
+            <span class="dlg-speaker" id="dlg-speaker">五条 悟</span>
+            <span class="dlg-faction" id="dlg-faction">正派 · 咒术高专</span>
+            <button id="btn-skip-dlg" class="dlg-skip">跳过对话 ⏭</button>
+          </div>
+          <p class="dlg-text" id="dlg-text">...</p>
+          <div class="dlg-prompt">点击画面或按 [空格 / Enter] 继续 ◆</div>
+        </div>
+      </div>
+
+      <!-- Match Victory Overlay -->
+      <div id="victory-overlay" class="hidden">
+        <div class="victory-panel">
+          <div class="victory-portrait-box">
+            <img id="vic-img" src="assets/portraits/gojo.png" alt="Winner" />
+          </div>
+          <div class="victory-details">
+            <div class="victory-badge" id="vic-badge">胜 利 · VICTORY</div>
+            <h2 id="vic-name">五条 悟</h2>
+            <p class="victory-quote" id="vic-quote">「毕竟，我可是最强的啊。」</p>
+            <div class="victory-actions">
+              <button id="btn-vic-next" class="hades-btn primary hidden">◆ 迎战下一位宿敌</button>
+              <button id="btn-vic-rematch" class="hades-btn primary">◆ 再战一局</button>
+              <button id="btn-vic-select" class="hades-btn">◇ 更换角色</button>
+              <button id="btn-vic-title" class="hades-btn subtle">← 返回主界面</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Compact Controls Hint Strip -->
+      <div id="battle-controls-strip">
+        P1: [A/D] 移动 · [W] 跳跃 · [S] 防御/弹反 · [J] 轻击三连 · [K] 重击 · [L] 瞬步 · [U/I] 术式 · [O/Space] 领域展开
+      </div>
+    </section>
+
+    <!-- ==================== MODAL: CONTROLS / PAUSE ==================== -->
+    <div id="modal-controls" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="modal-title">操作指南与战斗机制</h3>
+          <button id="btn-close-modal" class="close-x">✕</button>
+        </div>
+        <div class="controls-grid">
+          <div class="ctrl-col">
+            <h4>PLAYER 1 (键盘左侧)</h4>
+            <ul>
+              <li><kbd>A</kbd> / <kbd>D</kbd> 左右移动</li>
+              <li><kbd>W</kbd> 跳跃</li>
+              <li><kbd>S</kbd> 防御（受击瞬间按下触发<b>完美弹反</b>！）</li>
+              <li><kbd>J</kbd> 轻击（连按发动三段连招）</li>
+              <li><kbd>K</kbd> 重击（高击飞破防）</li>
+              <li><kbd>L</kbd> / <kbd>Shift</kbd> 无敌帧瞬步闪避</li>
+              <li><kbd>U</kbd> 术式一（苍 / 径庭拳 / 解 / 魂刃鞭）</li>
+              <li><kbd>I</kbd> 术式二（赫 / 疾风蹴 / 捌 / 棘刺冲锋）</li>
+              <li><kbd>O</kbd> / <kbd>Space</kbd> <b>领域展开 / 极之番</b>（咒力100%）</li>
+            </ul>
+          </div>
+          <div class="ctrl-col">
+            <h4>PLAYER 2 (2P 本地对战)</h4>
+            <ul>
+              <li><kbd>←</kbd> / <kbd>→</kbd> 左右移动</li>
+              <li><kbd>↑</kbd> 跳跃</li>
+              <li><kbd>↓</kbd> 防御 / 完美弹反</li>
+              <li><kbd>Num1</kbd> / <kbd>N</kbd> 轻击三连</li>
+              <li><kbd>Num2</kbd> / <kbd>M</kbd> 重击</li>
+              <li><kbd>Num3</kbd> / <kbd>,</kbd> 瞬步闪避</li>
+              <li><kbd>Num4</kbd> / <kbd>B</kbd> 术式一</li>
+              <li><kbd>Num5</kbd> / <kbd>V</kbd> 术式二</li>
+              <li><kbd>Num6</kbd> / <kbd>.</kbd> <b>领域展开 / 极之番</b></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mechanics-note">
+          <b>◆ 核心技巧：</b> 攻击与受击都会积攒咒力；在敌人命中瞬间按下防御可触发<b>「完美弹反」</b>回复大量咒力；虎杖的重击与连段终结有概率触发<b>「黑闪」</b>造成空间歪曲暴击！
+        </div>
+        <div class="modal-footer">
+          <button id="btn-modal-resume" class="hades-btn primary">继续</button>
+          <button id="btn-modal-quit" class="hades-btn subtle hidden">退出本场对战</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
